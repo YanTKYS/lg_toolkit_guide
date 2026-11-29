@@ -1,0 +1,45 @@
+# CHANGELOG
+
+`lg_toolkit_guide` の開発・保守ガイドと補助ツールについて、主要な変更を新しい順に記録します。現行の利用方法は [README.md](README.md) と各ガイドを参照してください。ここには、現行の記述を繰り返さず、いつ何が加わった・変わったかだけを残します。
+
+- このリポジトリにはバージョン番号、タグ、GitHub Releasesがありません。そのため、バージョンは付けず、マージされたPRの日付で記録します。
+- 日付はPRの主なコミット日です。PR番号は、`main` へのマージ履歴で確認できたものです。PR #1〜#39 はGitHub上のPR説明を参照せず、コミットの件名・変更ファイルから要約しています。
+- 誤字修正、軽微な表現変更、リンク修正は記録していません。
+- 主要な変更をマージするときは、この文書も更新します。
+
+## 2026-11
+
+- **2026-11-27** ライセンスを整備。ガイド・テンプレート・プロンプト等を CC BY 4.0、`tools/` の実装コードを MIT とし、全文（`LICENSE`、`LICENSE-CODE`）と適用範囲をREADMEに記載。（PR #61、Issue #60）
+- **2026-11-14** `guides/01_ai_coding_rules.md` に、レビューの指摘優先順位と、バージョン依存の外部仕様の根拠確認を追記。（PR #59、Issue #58）
+- **2026-11-12** `guides/01_ai_coding_rules.md` §8（Web）に、標準機能の優先と対象ブラウザでの対応確認の考え方を追記。（PR #57、Issue #56）
+- **2026-11-10** 補助ツールとガイドの改訂。
+  - プロンプトビルダーに、推奨同梱文書の原本リンクと、生成プロンプトへの文書の取得URLを追加。（PR #51、Issue #50）
+  - プロンプトビルダーの推薦を、`main` に実在する文書に限定。`guides/03_security_privacy_rules.md` を、条件に応じて推薦。（PR #53、Issue #52）
+  - 補助ツール2種にfaviconを追加し、スタイルを改善（フォーカス表示、ボタンの優先順位、狭幅表示）。（PR #55、Issue #54）
+  - リファクタリングでの既存動作の維持、段階的な変更、複雑さの評価を `guides/01_ai_coding_rules.md` §6 に追記。（PR #49、Issue #48）
+- **2026-11-08** テスト方針を改訂。件数や形式を目的とした低価値なテストを避け、意味のある最小限の回帰確認を残す。（PR #47）
+- **2026-11-07** `guides/04_ui_ux_rules.md` に、操作・閲覧状態を画面の切替後も保つ観点を追記。（PR #45）
+- **2026-11-04** 長期・高難度の技術検証を判断する観点を `guides/00_policy.md` 等に追記。（PR #43）
+- **2026-11-01** UI、日本語の記述、実装原則を明確化。`guides/01_ai_coding_rules.md`、`guides/04_ui_ux_rules.md`、`exports/guide_context.md` を更新。（PR #41）
+
+## 2026-10
+
+- **2026-10-21** 実開発で得た知見を反映。PoCを採否の判断として扱う、UI変更でも既存動作とデータ互換性を守る、PRを用いる案件ではPR作成までを作業に含める、デザインシステムは選択的に参考にする。`guides/00_policy.md`、`01`、`04`、`08`、`exports/guide_context.md` を更新。（PR #39）
+
+## 2026-09
+
+- **2026-09-08** ガイド全体を現行の開発方針に合わせて整理。README、`exports/guide_context.md`、`guides/00_policy.md`、`01`、`04`、`06`、`07` を大きく書き直し、`exports/guide_context.md` を単独で使う場合の安全策を復元。（PR #38）
+
+## 2026-05
+
+- **2026-05-17** GitHub Actionsによるビルド・リリースのガイド（`guides/14_github_actions_build_release.md`）を追加。リリース前チェックリストと参照方式を更新。（PR #37）
+- **2026-05-12** 方針逸脱の第三者レビュー・変更申請・判断ログのガイド（`guides/13_policy_deviation_review.md`）と `prompts/review/` を追加。（PR #35）プロンプトビルダーに、第三者AIレビュー、変更申請、判断ログの各生成モードを追加。（PR #36）
+- **2026-05-09** Markdownプロンプトを HTML/XML風の構造化プロンプトへ変換する補助ツール（`tools/prompt-html-converter/`）を追加。（PR #33、#34）
+- **2026-05-05〜06** 非Webツールの標準構成（`guides/11_non_web_tool_patterns.md`）と、Office Interopの確認チェックリスト（`guides/12_office_interop_checklist.md`）を追加し、C# WinFormsとOffice Interopの引継ぎ文書、リリースと報告の整合を強化。（PR #26、#27、#31、#32）プロンプトビルダーに、同梱ガイドの推奨機能を追加。（PR #29、#30）READMEにリポジトリの役割分担を追加。（PR #25）
+- **2026-05-04** 参照制限のある環境向けの整備と、`guides/` への統一。
+  - `exports/guide_context.md` と、同梱による参照方式を追加。（PR #9、#10）
+  - GitHub Pagesの入口（`index.md`）、raw URL、MCP Fetchによる参照方法を追加。（PR #11〜#14）
+  - ドキュメントのディレクトリを `docs/` から `guides/` に統一。（PR #15〜#17）
+  - 整形確認、UI・テスト・バージョンの最小限の指針を追加。（PR #18〜#20）
+  - プロンプトビルダー（`tools/prompt-builder/`）の初版を公開し、`examples/02_filename_sanitizer_context_result/` を追加。（PR #21〜#24）
+- **2026-05-03** 初期整備。閉域・自治体向けのガイド（方針、AI実装ルール、設計、セキュリティ・個人情報、UI/UX、リリース、README、プロンプト）、テスト・運用引継ぎのテンプレート、`prompts/`（開発・マニュアル作成・レビュー）、`examples/01_filename_sanitizer/`、READMEの導線を追加。（PR #1〜#7）
