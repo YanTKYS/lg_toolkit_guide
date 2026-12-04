@@ -70,6 +70,13 @@ GitHubを直接参照できない環境では、`exports/guide_context.md` を�
 - [プロンプトビルダー](https://yantkys.github.io/lg_toolkit_guide/tools/prompt-builder/)
 - [Markdownプロンプト → HTML/XML風変換](https://yantkys.github.io/lg_toolkit_guide/tools/prompt-html-converter/)
 
+## Agent Skill（lg-toolkit-guide）
+
+Claude Code、Codex など Agent Skill に対応した環境向けに、ガイドをまとめた統合 Skill を [`skills/lg-toolkit-guide/`](skills/lg-toolkit-guide/SKILL.md) に置いています。正本は `guides/` のままで、Skill には `guides/` と `exports/guide_context.md` を改変せずにコピーしています。
+
+- 導入：フォルダーを丸ごと、Claude Code なら `.claude/skills/`（対象リポジトリのみ）か `~/.claude/skills/`（全リポジトリ）にコピーします。Codex を含む詳細と、従来方式との使い分けは `guides/10_reference_methods.md` §12 を参照してください。
+- 再生成：`guides/`、`exports/guide_context.md`、`LICENSE` を更新したら、リポジトリのルートで `python3 scripts/build_skill.py` を実行してコミットします。差の確認だけなら `python3 scripts/build_skill.py --check` です。`SKILL.md` は手で管理します。
+
 ## GitHub Pages
 
 - 公開入口: https://yantkys.github.io/lg_toolkit_guide/
@@ -83,8 +90,8 @@ Pagesやrawを参照できない場合は同梱方式へ切り替え、必要な
 
 | 対象 | 種類 | ライセンス | 全文 |
 |---|---|---|---|
-| `guides/`、`prompts/`、`examples/`、`exports/`、`README.md`、`index.md`、`tools/*/README.md`、`tools/prompt-builder/templates/` | ガイド、文書テンプレート、プロンプト、記入例、説明文書 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [LICENSE](LICENSE) |
-| `tools/` 配下の HTML・CSS・JavaScript・SVG（上の行の文書・テンプレートを除く） | 補助ツールの実装コード、アイコン | MIT | [LICENSE-CODE](LICENSE-CODE) |
+| `guides/`、`prompts/`、`examples/`、`exports/`、`skills/`、`README.md`、`index.md`、`tools/*/README.md`、`tools/prompt-builder/templates/` | ガイド、文書テンプレート、プロンプト、記入例、説明文書 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [LICENSE](LICENSE) |
+| `tools/` 配下の HTML・CSS・JavaScript・SVG（上の行の文書・テンプレートを除く）、`scripts/` | 補助ツールの実装コード、アイコン、Skill の再生成スクリプト | MIT | [LICENSE-CODE](LICENSE-CODE) |
 
 - 文書中のコード例・設定例、コピーして使うテンプレートやプロンプトは、その文書の一部として CC BY 4.0 で提供します。`exports/guide_context.md` を `reference/guide_context.md` として他のリポジトリへ同梱する場合も同じです。
 - CC BY 4.0 の文書を利用・改変・再配布するときは、[CC BY 4.0 のリーガルコード](https://creativecommons.org/licenses/by/4.0/legalcode)（[LICENSE](LICENSE)）の条件に従ってください。クレジット表示の例：「出典：lg_toolkit_guide（YanTKYS）https://github.com/YanTKYS/lg_toolkit_guide 、CC BY 4.0」。改変した場合は、その旨も示してください。
