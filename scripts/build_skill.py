@@ -2,7 +2,7 @@
 """Agent Skill `lg-toolkit-guide` の参照資料を正本から再生成する。
 
 正本（guides/、exports/guide_context.md、LICENSE）を
-skills/lg-toolkit-guide/ 配下へ改変せずにコピーし、
+lg-toolkit-guide/ 配下へ改変せずにコピーし、
 生成元のコミットと各ファイルの SHA-256 を references/SOURCE.md に記録する。
 SKILL.md は手で管理するため、このスクリプトは変更しない。
 
@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL_DIR = ROOT / "skills" / "lg-toolkit-guide"
+SKILL_DIR = ROOT / "lg-toolkit-guide"
 REF_DIR = SKILL_DIR / "references"
 
 # (正本, Skill 内の配置先)
@@ -89,7 +89,7 @@ def main() -> int:
         for s in missing:
             print(f"正本が見つかりません: {s.relative_to(ROOT)}", file=sys.stderr)
         if not (SKILL_DIR / "SKILL.md").is_file():
-            print("skills/lg-toolkit-guide/SKILL.md が見つかりません", file=sys.stderr)
+            print("lg-toolkit-guide/SKILL.md が見つかりません", file=sys.stderr)
         return 2
 
     expected = {dst: src.read_bytes() for src, dst in SOURCES}
