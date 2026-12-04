@@ -3,7 +3,7 @@
 この Skill の `references/` と `LICENSE` は、次のリポジトリの正本を改変せずにコピーしたものです。
 
 - 出典：lg_toolkit_guide（YanTKYS）https://github.com/YanTKYS/lg_toolkit_guide 、CC BY 4.0（https://creativecommons.org/licenses/by/4.0/ ）
-- 生成元の正本の最終コミット：ba8a6713ccc750d851cc00b81e341060cb219a4d 2026-12-04
+- 生成元の正本の最終コミット：022d59877109cbe3ccc55d9a2b8e5dc0b1ccb493 2026-12-04
 - 再生成：リポジトリのルートで `python3 scripts/build_skill.py`（差の確認だけなら `--check`）
 
 | Skill 内のファイル | 正本 | SHA-256 |
@@ -18,7 +18,7 @@
 | `references/guides/07_prompt_template.md` | `guides/07_prompt_template.md` | `739c65f2b8d4c236fafee259e575ff057eefd0aa8c20c74ac236de6ecd0953a4` |
 | `references/guides/08_test_scenarios_template.md` | `guides/08_test_scenarios_template.md` | `b2e035924d7bb84369eac7d7d57aa9b499e6e4b2fb83659af21bbcd3a9dc7749` |
 | `references/guides/09_operation_handover_template.md` | `guides/09_operation_handover_template.md` | `b3afff57080540cf62dc2c2a9d984ff61186081eb4b1d967688218d13e6758e8` |
-| `references/guides/10_reference_methods.md` | `guides/10_reference_methods.md` | `cc7f3342fd38b2e9f28e851b25bbd2ce132e7440fd5ea4fd0046645d414bd95a` |
+| `references/guides/10_reference_methods.md` | `guides/10_reference_methods.md` | `0f3b94e37ae87d7e9fec6c0b342c827a97825f7df270e7b7d076016c4b4c64da` |
 | `references/guides/11_non_web_tool_patterns.md` | `guides/11_non_web_tool_patterns.md` | `70910682fd00ddfe0a95479827b57a2185cd53fbd73ccd560283ed81c67f242f` |
 | `references/guides/12_office_interop_checklist.md` | `guides/12_office_interop_checklist.md` | `20a8b62f1d6707a7fe48f301c143c7a132a302af41b217f4ac9618d1f58c85ab` |
 | `references/guides/13_policy_deviation_review.md` | `guides/13_policy_deviation_review.md` | `3051f96374acd2dcbbffdaa1ced4354e49fb15a460f5aede0955729a072a0896` |
