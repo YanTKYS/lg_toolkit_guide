@@ -74,7 +74,7 @@ GitHubを直接参照できない環境では、`exports/guide_context.md` を�
 
 Claude Code、Codex など Agent Skill に対応した環境向けに、ガイドをまとめた統合 Skill を [`skills/lg-toolkit-guide/`](skills/lg-toolkit-guide/SKILL.md) に置いています。正本は `guides/` のままで、Skill には `guides/` と `exports/guide_context.md` を改変せずにコピーしています。
 
-- 導入：フォルダーを丸ごと、Claude Code なら `.claude/skills/`（対象リポジトリのみ）か `~/.claude/skills/`（全リポジトリ）にコピーします。Codex を含む詳細と、従来方式との使い分けは `guides/10_reference_methods.md` §12 を参照してください。
+- 導入：フォルダーを丸ごとコピーします。配置先は、Claude Code なら `.claude/skills/`（対象リポジトリのみ）か `~/.claude/skills/`（自分の端末の全リポジトリ。クラウドセッションでは読まれない）、Codex なら `.agents/skills/` か `~/.agents/skills/` です。詳細と従来方式との使い分けは `guides/10_reference_methods.md` §12 を参照してください。
 - 再生成：`guides/`、`exports/guide_context.md`、`LICENSE` を更新したら、リポジトリのルートで `python3 scripts/build_skill.py` を実行してコミットします。差の確認だけなら `python3 scripts/build_skill.py --check` です。`SKILL.md` は手で管理します。
 
 ## GitHub Pages

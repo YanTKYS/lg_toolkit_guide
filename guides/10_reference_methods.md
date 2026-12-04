@@ -214,8 +214,9 @@ Agent Skill に対応した環境では、このリポジトリの `skills/lg-to
 
 - `skills/lg-toolkit-guide/` のフォルダーを、`SKILL.md`、`references/`、`LICENSE` を含めて丸ごとコピーする。
 - 導入先は各ツールの公式ドキュメントで確認する。
-  - Claude Code：対象リポジトリだけで使う場合は `.claude/skills/lg-toolkit-guide/`、自分の全リポジトリで使う場合は `~/.claude/skills/lg-toolkit-guide/`。
-  - Codex：利用中の版の公式ドキュメントで配置先を確認する。
+  - Claude Code（[公式ドキュメント](https://code.claude.com/docs/en/skills)）：対象リポジトリだけで使う場合は `.claude/skills/lg-toolkit-guide/`、自分の端末の全リポジトリで使う場合は `~/.claude/skills/lg-toolkit-guide/`。`/lg-toolkit-guide` で明示的に呼び出せる。クラウドセッションでは端末の `~/.claude/skills/` は読まれないため、対象リポジトリの `.claude/skills/` に置くか、claude.ai のアカウントで有効にした Skill を使う。
+  - Codex（[公式ドキュメント](https://developers.openai.com/codex/skills)）：対象リポジトリだけで使う場合は `.agents/skills/lg-toolkit-guide/`、自分の全リポジトリで使う場合は `~/.agents/skills/lg-toolkit-guide/`。CLI・IDEでは `$lg-toolkit-guide` のように明示的に指定できる。
+  - 配置先や呼び出し方は製品の更新で変わることがあるため、利用中の版の公式ドキュメントも確認する。
 - Skill の自動選択だけに頼らず、依頼文で `lg-toolkit-guide` Skill に従うよう明示してよい。対象リポジトリの AGENTS.md / CLAUDE.md に「閉域向けツールの開発・レビューでは lg-toolkit-guide Skill に従う」のような短い参照指示を置いてもよい。
 - 更新するときは、古いフォルダーを削除してから最新版をコピーする（削除・改名された文書を残さないため）。同梱したガイドの版は `references/SOURCE.md` で確認できる。
 - 同梱方式（§5）と同様に、Skill だけで判断できない詳細は推測で補わず、参照できなかったことを報告する。
