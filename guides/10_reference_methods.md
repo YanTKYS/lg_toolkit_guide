@@ -210,9 +210,9 @@ MCP Fetchが利用可能な場合は、上記いずれかのURLをfetchツール
 
 ## 12. Agent Skill 方式
 
-Agent Skill に対応した環境では、このリポジトリの `skills/lg-toolkit-guide/` を導入すると、`guides/` 全体と `exports/guide_context.md` をローカルで参照できる。外部Webアクセスは不要で、必要な文書だけを作業に応じて読ませられる。
+Agent Skill に対応した環境では、このリポジトリの `lg-toolkit-guide/` を導入すると、`guides/` 全体と `exports/guide_context.md` をローカルで参照できる。外部Webアクセスは不要で、必要な文書だけを作業に応じて読ませられる。
 
-- `skills/lg-toolkit-guide/` のフォルダーを、`SKILL.md`、`references/`、`LICENSE` を含めて丸ごとコピーする。
+- `lg-toolkit-guide/` のフォルダーを、`SKILL.md`、`references/`、`LICENSE` を含めて丸ごとコピーする。
 - 導入先は各ツールの公式ドキュメントで確認する。
   - Claude Code（[公式ドキュメント](https://code.claude.com/docs/en/skills)）：対象リポジトリだけで使う場合は `.claude/skills/lg-toolkit-guide/`、自分の端末の全リポジトリで使う場合は `~/.claude/skills/lg-toolkit-guide/`。`/lg-toolkit-guide` で明示的に呼び出せる。クラウドセッションでは端末の `~/.claude/skills/` は読まれないため、対象リポジトリの `.claude/skills/` に置くか、claude.ai のアカウントで有効にした Skill を使う。
   - Codex（[公式ドキュメント](https://developers.openai.com/codex/skills)）：対象リポジトリだけで使う場合は `.agents/skills/lg-toolkit-guide/`、自分の全リポジトリで使う場合は `~/.agents/skills/lg-toolkit-guide/`。CLI・IDEでは `$lg-toolkit-guide` のように明示的に指定できる。
