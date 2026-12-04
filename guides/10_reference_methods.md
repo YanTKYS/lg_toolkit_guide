@@ -18,6 +18,7 @@ Vibe-coding環境によって、GitHubリポジトリURL、GitHub Pages、raw.gi
 
 - 通常の事前確認では、GitHub Pages または raw URL を先に試してよい。
 - 確実に作業させたい場合は、同梱方式を推奨する。
+- Agent Skill に対応した環境では、統合 Skill `lg-toolkit-guide` を導入して参照できる（§12）。非対応の環境では、上記の方式を引き続き使う。
 
 ## 3. GitHub Pages方式
 
@@ -206,3 +207,17 @@ MCP Fetchが利用可能な場合は、上記いずれかのURLをfetchツール
 5. ガイドだけでは判断しづらかった点
 6. lg_toolkit_guide 側へフィードバックすべき改善点
 ```
+
+## 12. Agent Skill 方式
+
+Agent Skill に対応した環境では、このリポジトリの `skills/lg-toolkit-guide/` を導入すると、`guides/` 全体と `exports/guide_context.md` をローカルで参照できる。外部Webアクセスは不要で、必要な文書だけを作業に応じて読ませられる。
+
+- `skills/lg-toolkit-guide/` のフォルダーを、`SKILL.md`、`references/`、`LICENSE` を含めて丸ごとコピーする。
+- 導入先は各ツールの公式ドキュメントで確認する。
+  - Claude Code（[公式ドキュメント](https://code.claude.com/docs/en/skills)）：対象リポジトリだけで使う場合は `.claude/skills/lg-toolkit-guide/`、自分の端末の全リポジトリで使う場合は `~/.claude/skills/lg-toolkit-guide/`。`/lg-toolkit-guide` で明示的に呼び出せる。クラウドセッションでは端末の `~/.claude/skills/` は読まれないため、対象リポジトリの `.claude/skills/` に置くか、claude.ai のアカウントで有効にした Skill を使う。
+  - Codex（[公式ドキュメント](https://developers.openai.com/codex/skills)）：対象リポジトリだけで使う場合は `.agents/skills/lg-toolkit-guide/`、自分の全リポジトリで使う場合は `~/.agents/skills/lg-toolkit-guide/`。CLI・IDEでは `$lg-toolkit-guide` のように明示的に指定できる。
+  - 配置先や呼び出し方は製品の更新で変わることがあるため、利用中の版の公式ドキュメントも確認する。
+- Skill の自動選択だけに頼らず、依頼文で `lg-toolkit-guide` Skill に従うよう明示してよい。対象リポジトリの AGENTS.md / CLAUDE.md に「閉域向けツールの開発・レビューでは lg-toolkit-guide Skill に従う」のような短い参照指示を置いてもよい。
+- 更新するときは、古いフォルダーを削除してから最新版をコピーする（削除・改名された文書を残さないため）。同梱したガイドの版は `references/SOURCE.md` で確認できる。
+- 同梱方式（§5）と同様に、Skill だけで判断できない詳細は推測で補わず、参照できなかったことを報告する。
+
