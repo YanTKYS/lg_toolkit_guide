@@ -9,6 +9,7 @@
 
 ## 2026-12
 
+- **2026-12-07** 補助ツール2種のコピー処理を修正。通常のHTTP（Clipboard APIが使えない環境）でも従来方式でコピーし、成功時だけ成功と表示する。失敗時は出力欄を選択して手動コピーを案内し、例外時も一時要素を残さない。`guides/01_ai_coding_rules.md` §8（Web）と `exports/guide_context.md` に、セキュアコンテキスト限定APIへの依存確認と通常HTTPでの確認を追記し、Skill の同梱版を再生成。（PR #73、Issue #72）
 - **2026-12-04** 統合 Skill を `skills/lg-toolkit-guide/` からリポジトリ直下の `lg-toolkit-guide/` へ移動（単一の Skill として維持するため `skills/` 階層を省略）。再生成スクリプト、README、`guides/10_reference_methods.md` §12 のパスを更新。Skill の名前・内容と、導入先（`.claude/skills/`、`.agents/skills/` 等）は変更なし。（PR #71、Issue #70）
 - **2026-12-04** 統合 Agent Skill `lg-toolkit-guide`（`skills/lg-toolkit-guide/`）を追加。`guides/` と `exports/guide_context.md` を改変せずに同梱し、再生成スクリプト `scripts/build_skill.py` を用意。README と `guides/10_reference_methods.md` §12 に導入・更新・使い分けを追記。（PR #69、Issue #68）
 - **2026-12-02** `guides/00_policy.md` §5 に、PoCや専用ツールで先行検証した成果を別のツールへ選択的に採用する場合の原則を追記（検証の成功と正式採用の区別、必要な機能だけの採用、検証元・版・制約の記録、検証元の独立維持）。`exports/guide_context.md` にも要点を1行追加。（PR #67、Issue #66）
