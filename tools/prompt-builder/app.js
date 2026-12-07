@@ -463,26 +463,53 @@
       return;
     }
 
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
+    // Clipboard API は HTTPS・localhost などのセキュアコンテキストでのみ使える。
+    // 通常の HTTP（閉域 IIS 等）では存在しないため、従来方式で試し、結果を判定する。
+    let copied = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
         await navigator.clipboard.writeText(text);
-        setStatus("コピーしました。");
-        return;
+        copied = true;
+      } catch (_error) {
+        copied = false;
       }
-    } catch (_error) {
-      // Fallback below.
+    }
+    if (!copied) {
+      copied = copyWithSelection(text);
     }
 
-    const tmp = document.createElement("textarea");
-    tmp.value = text;
-    tmp.style.position = "fixed";
-    tmp.style.opacity = "0";
-    document.body.appendChild(tmp);
-    tmp.select();
+    if (copied) {
+      setStatus("コピーしました。");
+      return;
+    }
+    fields.output.focus();
+    fields.output.select();
+    setStatus("自動でコピーできませんでした。出力欄の文字を選択したので、Ctrl+C（Mac は ⌘+C）でコピーしてください。");
+  }
 
-    const copied = document.execCommand("copy");
-    document.body.removeChild(tmp);
-    setStatus(copied ? "コピーしました（フォールバック）。" : "コピーに失敗しました。手動でコピーしてください。");
+  function copyWithSelection(text) {
+    const previousFocus = document.activeElement;
+    const temporary = document.createElement("textarea");
+    temporary.value = text;
+    temporary.setAttribute("readonly", "");
+    temporary.style.position = "fixed";
+    temporary.style.top = "0";
+    temporary.style.left = "-9999px";
+    document.body.appendChild(temporary);
+
+    let copied = false;
+    try {
+      temporary.select();
+      copied = document.execCommand("copy");
+    } catch (_error) {
+      copied = false;
+    } finally {
+      document.body.removeChild(temporary);
+      if (previousFocus && typeof previousFocus.focus === "function") {
+        previousFocus.focus();
+      }
+    }
+    return copied;
   }
 
   function setStatus(message) {
